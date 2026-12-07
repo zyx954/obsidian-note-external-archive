@@ -1,0 +1,26 @@
+{
+	"name": "note-external-archive",
+	"version": "0.12.0",
+	"description": "Move notes and folders out of your vault into an external mirror folder, verified byte-for-byte before removal, with pointer notes for linked notes.",
+	"main": "main.js",
+	"private": true,
+	"scripts": {
+		"dev": "node esbuild.config.mjs",
+		"build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
+		"test": "node test/archive-conflicts.mjs && node test/pointer-notes.mjs && node test/selection.mjs"
+	},
+	"keywords": [
+		"obsidian",
+		"archive"
+	],
+	"author": "Marshall",
+	"license": "MIT",
+	"devDependencies": {
+		"@types/node": "^20.11.30",
+		"builtin-modules": "^3.3.0",
+		"esbuild": "^0.20.2",
+		"obsidian": "^1.5.12",
+		"tslib": "^2.6.2",
+		"typescript": "^5.4.3"
+	}
+}
