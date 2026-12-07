@@ -32,7 +32,7 @@ export class NoteExternalArchiveSettingTab extends PluginSettingTab {
 	constructor(
 		app: App,
 		private readonly plugin: Plugin & {
-			settings: NoteExternalArchiveSettings;
+			config: NoteExternalArchiveSettings;
 			saveSettings: () => Promise<void>;
 		},
 	) {
@@ -51,9 +51,9 @@ export class NoteExternalArchiveSettingTab extends PluginSettingTab {
 			.addText((text) =>
 				text
 					.setPlaceholder("/path/to/archive")
-					.setValue(this.plugin.settings.archiveRootPath)
+					.setValue(this.plugin.config.archiveRootPath)
 					.onChange(async (value) => {
-						this.plugin.settings.archiveRootPath = value;
+						this.plugin.config.archiveRootPath = value;
 						await this.plugin.saveSettings();
 					}),
 			);
@@ -66,17 +66,17 @@ export class NoteExternalArchiveSettingTab extends PluginSettingTab {
 			.addText((text) =>
 				text
 					.setPlaceholder(DEFAULT_SETTINGS.archiveFolderSuffix)
-					.setValue(this.plugin.settings.archiveFolderSuffix)
+					.setValue(this.plugin.config.archiveFolderSuffix)
 					.onChange(async (value) => {
 						const suffix = value.trim();
 						if (!isValidArchiveFolderSuffix(value)) {
 							new Notice(
 								'Archive folder suffix cannot contain / \\ : * ? " < > |, or be . or ..',
 							);
-							text.setValue(this.plugin.settings.archiveFolderSuffix);
+							text.setValue(this.plugin.config.archiveFolderSuffix);
 							return;
 						}
-						this.plugin.settings.archiveFolderSuffix = suffix;
+						this.plugin.config.archiveFolderSuffix = suffix;
 						await this.plugin.saveSettings();
 						if (suffix === "") {
 							new Notice(
@@ -93,9 +93,9 @@ export class NoteExternalArchiveSettingTab extends PluginSettingTab {
 			)
 			.addToggle((toggle) =>
 				toggle
-					.setValue(this.plugin.settings.keepFolderStructure)
+					.setValue(this.plugin.config.keepFolderStructure)
 					.onChange(async (value) => {
-						this.plugin.settings.keepFolderStructure = value;
+						this.plugin.config.keepFolderStructure = value;
 						await this.plugin.saveSettings();
 					}),
 			);
@@ -107,9 +107,9 @@ export class NoteExternalArchiveSettingTab extends PluginSettingTab {
 			)
 			.addToggle((toggle) =>
 				toggle
-					.setValue(this.plugin.settings.createPointerNotes)
+					.setValue(this.plugin.config.createPointerNotes)
 					.onChange(async (value) => {
-						this.plugin.settings.createPointerNotes = value;
+						this.plugin.config.createPointerNotes = value;
 						await this.plugin.saveSettings();
 					}),
 			);
@@ -120,9 +120,9 @@ export class NoteExternalArchiveSettingTab extends PluginSettingTab {
 			.addText((text) =>
 				text
 					.setPlaceholder(DEFAULT_POINTER_FOLDER)
-					.setValue(this.plugin.settings.pointerFolder)
+					.setValue(this.plugin.config.pointerFolder)
 					.onChange(async (value) => {
-						this.plugin.settings.pointerFolder =
+						this.plugin.config.pointerFolder =
 							normalizePointerFolder(value);
 						await this.plugin.saveSettings();
 					}),
@@ -134,16 +134,16 @@ export class NoteExternalArchiveSettingTab extends PluginSettingTab {
 			.addText((text) =>
 				text
 					.setPlaceholder(DEFAULT_POINTER_PREFIX)
-					.setValue(this.plugin.settings.pointerPrefix)
+					.setValue(this.plugin.config.pointerPrefix)
 					.onChange(async (value) => {
 						if (!isValidPointerPrefix(value)) {
 							new Notice(
 								'Pointer filename prefix cannot contain # ^ [ ] | \\ / : * ? " < >.',
 							);
-							text.setValue(this.plugin.settings.pointerPrefix);
+							text.setValue(this.plugin.config.pointerPrefix);
 							return;
 						}
-						this.plugin.settings.pointerPrefix = value;
+						this.plugin.config.pointerPrefix = value;
 						await this.plugin.saveSettings();
 					}),
 			);
@@ -155,9 +155,9 @@ export class NoteExternalArchiveSettingTab extends PluginSettingTab {
 			)
 			.addToggle((toggle) =>
 				toggle
-					.setValue(this.plugin.settings.archiveFolderRecursive)
+					.setValue(this.plugin.config.archiveFolderRecursive)
 					.onChange(async (value) => {
-						this.plugin.settings.archiveFolderRecursive = value;
+						this.plugin.config.archiveFolderRecursive = value;
 						await this.plugin.saveSettings();
 					}),
 			);

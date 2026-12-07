@@ -16,7 +16,7 @@ import {
 import type { NoteExternalArchiveSettings } from "./src/types";
 
 export default class NoteExternalArchivePlugin extends Plugin {
-	settings: NoteExternalArchiveSettings = { ...DEFAULT_SETTINGS };
+	config: NoteExternalArchiveSettings = { ...DEFAULT_SETTINGS };
 
 	async onload(): Promise<void> {
 		await this.loadSettings();
@@ -26,7 +26,7 @@ export default class NoteExternalArchivePlugin extends Plugin {
 			id: "archive-current-note",
 			name: "Archive current note",
 			callback: () => {
-				void archiveCurrentNote(this.app, this.settings);
+				void archiveCurrentNote(this.app, this.config);
 			},
 		});
 
@@ -34,7 +34,7 @@ export default class NoteExternalArchivePlugin extends Plugin {
 			id: "archive-current-folder",
 			name: "Archive selected folder",
 			callback: () => {
-				void archiveCurrentFolder(this.app, this.settings);
+				void archiveCurrentFolder(this.app, this.config);
 			},
 		});
 
@@ -42,7 +42,7 @@ export default class NoteExternalArchivePlugin extends Plugin {
 			id: "archive-folder-by-path",
 			name: "Archive folder by path",
 			callback: () => {
-				void archiveFolderByPath(this.app, this.settings);
+				void archiveFolderByPath(this.app, this.config);
 			},
 		});
 
@@ -50,7 +50,7 @@ export default class NoteExternalArchivePlugin extends Plugin {
 			id: "open-archive-root",
 			name: "Open archive root",
 			callback: () => {
-				void openArchiveRoot(this.settings);
+				void openArchiveRoot(this.config);
 			},
 		});
 
@@ -70,7 +70,7 @@ export default class NoteExternalArchivePlugin extends Plugin {
 						.onClick(() => {
 							void archiveSelection(
 								this.app,
-								this.settings,
+								this.config,
 								files.map((file) => file.path),
 								"files-menu",
 							);
@@ -86,7 +86,7 @@ export default class NoteExternalArchivePlugin extends Plugin {
 							.setTitle("Archive folder (external)")
 							.setIcon("archive")
 							.onClick(() => {
-								void archiveFolderAtPath(this.app, this.settings, file.path, "context-menu");
+								void archiveFolderAtPath(this.app, this.config, file.path, "context-menu");
 							});
 					});
 				} else if (file instanceof TFile) {
@@ -95,7 +95,7 @@ export default class NoteExternalArchivePlugin extends Plugin {
 							.setTitle("Archive file (external)")
 							.setIcon("archive")
 							.onClick(() => {
-								void archiveSelection(this.app, this.settings, [file.path], "file-menu");
+								void archiveSelection(this.app, this.config, [file.path], "file-menu");
 							});
 					});
 				}
@@ -104,7 +104,7 @@ export default class NoteExternalArchivePlugin extends Plugin {
 	}
 
 	async loadSettings(): Promise<void> {
-		this.settings = Object.assign(
+		this.config = Object.assign(
 			{},
 			DEFAULT_SETTINGS,
 			await this.loadData(),
@@ -112,6 +112,6 @@ export default class NoteExternalArchivePlugin extends Plugin {
 	}
 
 	async saveSettings(): Promise<void> {
-		await this.saveData(this.settings);
+		await this.saveData(this.config);
 	}
 }
