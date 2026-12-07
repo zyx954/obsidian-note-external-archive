@@ -2,6 +2,8 @@
 
 Move notes and folders you no longer need out of your vault into an external folder, without deleting them.
 
+![Screenshot](assets/screenshot.png)
+
 Archived files go to a per-vault mirror outside the vault, `<archive root>/<vault name>_Archive/<vault-relative path>`. Each file is verified byte-for-byte in the archive before the original is touched. Notes that other notes still link to are replaced by small pointer notes, so those links keep working. Desktop only.
 
 ## Features
