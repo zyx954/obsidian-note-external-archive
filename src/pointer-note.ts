@@ -8,7 +8,7 @@ import { noteTitleFromPath } from "./utils";
 export const DEFAULT_POINTER_FOLDER = "_migrated";
 export const DEFAULT_POINTER_PREFIX = "📦";
 
-const INVALID_POINTER_PREFIX = /[#^\[\]|\\\/:*?"<>]/;
+const INVALID_POINTER_PREFIX = /[#^[\]|\\/:*?"<>]/;
 
 export function isValidPointerPrefix(value: string): boolean {
 	return !INVALID_POINTER_PREFIX.test(value);

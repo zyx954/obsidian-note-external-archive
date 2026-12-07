@@ -32,7 +32,6 @@ import {
 	formatDurationMs,
 	generateBatchId,
 	getFolderPathFromActiveFile,
-	normalizeAbsolutePath,
 } from "./utils";
 import {
 	createPointerPlan,
