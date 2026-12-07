@@ -56,7 +56,7 @@ export async function archiveCurrentNote(
 	];
 	if (pointerPlan) {
 		confirmationItems.push(
-			`Linked from ${pointerPlan.externalReferrers.length} note(s) → a pointer note will be created at \`${pointerPlan.pointerPath}\``,
+			`Linked from ${pointerPlan.externalReferrers.length} note(s) → a pointer note will be created at ${pointerPlan.pointerPath}`,
 			"Removal: source will not be trashed; the verified archive copy is the recovery source",
 		);
 	} else {

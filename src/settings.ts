@@ -50,7 +50,7 @@ export class NoteExternalArchiveSettingTab extends PluginSettingTab {
 			)
 			.addText((text) =>
 				text
-					.setPlaceholder("/path/to/external/archive")
+					.setPlaceholder("/path/to/archive")
 					.setValue(this.plugin.settings.archiveRootPath)
 					.onChange(async (value) => {
 						this.plugin.settings.archiveRootPath = value;

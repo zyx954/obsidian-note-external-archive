@@ -89,7 +89,7 @@ export class FolderBatchPreviewModal extends Modal {
 		contentEl.createEl("p", { text: countLines.join("\n") });
 		if (this.options.externalLinkedMarkdownCount > 0) {
 			contentEl.createEl("p", {
-				text: `Notes linked from outside: ${this.options.externalLinkedMarkdownCount} (pointer notes will be created in \`${normalizePointerFolder(this.options.pointerFolder)}/\`)`,
+				text: `Notes linked from outside: ${this.options.externalLinkedMarkdownCount} (pointer notes will be created in ${normalizePointerFolder(this.options.pointerFolder)}/)`,
 			});
 		}
 		if (this.options.externalEmbeddedNonMarkdownCount > 0) {
@@ -179,7 +179,7 @@ export class SelectionBatchPreviewModal extends Modal {
 		contentEl.createEl("p", { text: countLines.join("\n") });
 		if (this.options.externalLinkedMarkdownCount > 0) {
 			contentEl.createEl("p", {
-				text: `Notes linked from outside: ${this.options.externalLinkedMarkdownCount} (pointer notes will be created in \`${normalizePointerFolder(this.options.pointerFolder)}/\`)`,
+				text: `Notes linked from outside: ${this.options.externalLinkedMarkdownCount} (pointer notes will be created in ${normalizePointerFolder(this.options.pointerFolder)}/)`,
 			});
 		}
 		if (this.options.externalEmbeddedNonMarkdownCount > 0) {
