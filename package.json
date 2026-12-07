@@ -1,6 +1,6 @@
 {
 	"name": "note-external-archive",
-	"version": "0.12.3",
+	"version": "0.12.4",
 	"description": "Move notes and folders out of your vault into an external mirror folder, verified byte-for-byte before removal, with pointer notes for linked notes.",
 	"main": "main.js",
 	"private": true,

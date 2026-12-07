@@ -1,7 +1,7 @@
 {
 	"id": "note-external-archive",
 	"name": "Note External Archive",
-	"version": "0.12.3",
+	"version": "0.12.4",
 	"minAppVersion": "1.6.6",
 	"description": "Move notes and folders out of your vault into an external mirror folder, verified byte-for-byte before removal, with pointer notes for linked notes.",
 	"author": "Marshall",

@@ -15,6 +15,7 @@ import {
 	resolveArchiveDestinationPath,
 } from "./utils";
 import { existsSync } from "node:fs";
+import { shell } from "electron";
 import {
 	createPointerPlan,
 	isPathInPointerFolder,
@@ -150,9 +151,6 @@ export async function openArchiveRoot(
 		if (!existsSync(archiveRootPath)) {
 			ensureDirectoryExists(archiveRootPath);
 		}
-		const { shell } = require("electron") as {
-			shell: { openPath: (path: string) => Promise<string> };
-		};
 		const result = await shell.openPath(archiveRootPath);
 		if (result) {
 			new Notice(`Failed to open archive root: ${result}`);
@@ -180,9 +178,6 @@ export async function openExternalFolder(
 		if (!existsSync(target)) {
 			ensureDirectoryExists(target);
 		}
-		const { shell } = require("electron") as {
-			shell: { openPath: (path: string) => Promise<string> };
-		};
 		void shell.openPath(target);
 	} catch {
 		void openArchiveRoot(settings);

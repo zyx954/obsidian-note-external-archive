@@ -125,7 +125,7 @@ async function mapWithConcurrency<T, R>(
 	concurrency: number,
 	fn: (item: T) => Promise<R>,
 ): Promise<R[]> {
-	const results: R[] = new Array(items.length);
+	const results: R[] = new Array<R>(items.length);
 	let nextIndex = 0;
 
 	async function worker(): Promise<void> {

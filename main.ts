@@ -107,7 +107,7 @@ export default class NoteExternalArchivePlugin extends Plugin {
 		this.config = Object.assign(
 			{},
 			DEFAULT_SETTINGS,
-			await this.loadData(),
+			(await this.loadData()) as Partial<NoteExternalArchiveSettings> | null,
 		);
 	}
 
