@@ -142,7 +142,7 @@ export async function openArchiveRoot(
 	const archiveRootPath = normalizeAbsolutePath(settings.archiveRootPath);
 	if (!archiveRootPath) {
 		new Notice(
-			"Archive root path is not configured. Open Note External Archive settings.",
+			"Archive root path is not configured. Open Archive Outside Vault settings.",
 		);
 		return;
 	}

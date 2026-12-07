@@ -1,6 +1,6 @@
-# Note External Archive
+# Archive Outside Vault
 
-Move notes and folders you no longer need out of your vault into an external folder, without deleting them.
+Archive notes and folders you no longer need outside your vault, in an external folder, without deleting them.
 
 ![Screenshot](assets/screenshot.png)
 
@@ -29,7 +29,7 @@ Set **Archive root path** in the plugin settings first. Every command refuses to
 | Archive folder by path | Prompts for a vault-relative folder path, then works like *Archive selected folder*. |
 | Open archive root | Opens the archive root folder in your system file manager. |
 
-No hotkeys are assigned by default. To add one, go to **Settings → Hotkeys** and search for "Note External Archive".
+No hotkeys are assigned by default. To add one, go to **Settings → Hotkeys** and search for "Archive Outside Vault".
 
 ### File explorer menu
 
@@ -67,7 +67,7 @@ The plugin makes no network requests. Nothing leaves your device.
 
 ## Installation
 
-From Obsidian: **Settings → Community plugins → Browse**, search for "Note External Archive".
+From Obsidian: **Settings → Community plugins → Browse**, search for "Archive Outside Vault".
 
 Manual: download `main.js` and `manifest.json` from the latest release into `<vault>/.obsidian/plugins/note-external-archive/`, then enable the plugin in **Settings → Community plugins**.
 
